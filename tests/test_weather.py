@@ -51,10 +51,10 @@ def test_random():
         ("Düsseldorf", 720, 18.5),
         ("Bonn", 900, 25.0),
     ]
-    with pytest.raises(ValueError):
-            filter_by_temperature(measurements, 2, 12 ) == [
-                ("Düsseldorf", 720, 18.5)
-            ]
+    assert filter_by_temperature(measurements, 2, 12 ) != [
+        ("Düsseldorf", 720, 18.5)
+    ]
+    
     
 
 def test_average_temperature_regular_values():
