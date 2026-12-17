@@ -60,6 +60,17 @@ def test_filter_by_temperature_regular_values():
     assert filter_by_temperature(measurements, 15.0, 20.0) == [
         ("Düsseldorf", 720, 18.5)
     ]
+    assert filter_by_temperature(measurements, 18.5, 18.5) == [
+        ("Düsseldorf", 720, 18.5)
+    ]
+    with pytest.raises(ValueError): 
+        filter_by_temperature(measurements,  20, 15)
+    result = filter_by_temperature(measurements, 10, 12)
+    result is not measurements
+    
+    original = measurements.copy()
+    result2 = filter_by_temperature(measurements, 13, 14)
+    original == result2
     
 
 
@@ -74,6 +85,16 @@ def test_random():
     ]
     
     
+    
+def filter_by_temperature_dublicate():
+    measurements = [
+              ("Köln", 600, 10.0),
+              ("Düsseldorf", 720, 18.5),
+              ("Bonn", 900, 25.0)
+    ] 
+    assert filter_by_temperature(measurements, 15, 20) == [("Köln", 600, 10.0), ("Bonn", 900, 25.0)]    
+    
+    
 
 def test_average_temperature_regular_values():
     measurements = [
@@ -82,6 +103,10 @@ def test_average_temperature_regular_values():
     ]
 
     assert average_temperature(measurements, "Köln") == 15.0
+    with pytest.raises(ValueError):
+        average_temperature(measurements, 'köln')
+    
+
 
 
 def test_hottest_measurement_with_unique_maximum():
